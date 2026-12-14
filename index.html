@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonsors Barbearia - Unidade 2</title>
+<meta name="description" content="Tonsors Barbearia - Unidade 2 — Barbearia — em Parque Iracema, Catanduva — nota 5,0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f3ebdd%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%231a1713%22%3ETB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f3ebdd; --fg:#1a1713; --muted:#5e4f43; --line:#d8c8b3; --wine:#5a1f2a; --brass:#a06b3a; --display:'Bodoni Moda', Didot, serif; --body:'Archivo', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.5rem;color:var(--wine);letter-spacing:1px;text-transform:uppercase}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.9rem;letter-spacing:.5px;text-transform:uppercase}
+.hero{padding:72px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:48px 0}}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+h1{font-family:var(--display);font-size:clamp(2.6rem,6vw,5rem);line-height:.95;margin:0 0 22px;font-style:italic}
+.name-long{font-size:clamp(2.2rem,5vw,3.6rem)}
+.intro{font-size:1.15rem;color:var(--muted);max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;padding:14px 26px;background:var(--wine);color:var(--bg);border-radius:0;text-decoration:none;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
+.hero-photo,.hero-fallback{border:8px solid #fff;box-shadow:0 18px 60px -20px rgba(0,0,0,.3);background:#d8c8b3;aspect-ratio:3/4;overflow:hidden}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:6rem;color:var(--wine)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.proof{margin-top:18px;color:var(--brass);font-family:var(--display);font-style:italic;font-size:1.1rem}
+.proof strong{color:var(--wine);font-weight:700}
+section{padding:80px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;font-style:italic}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.services li{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--wine)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{padding:24px;border:1px solid var(--line);background:#fff}
+.steps li .num{display:inline-block;font-family:var(--display);font-size:2rem;color:var(--brass);margin-bottom:6px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.review{padding:24px;border:1px solid var(--line);background:#fff}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line}
+.hours{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today{background:rgba(160,107,58,.08)}
+.hours tr.is-today th{color:var(--wine)}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1px solid var(--line);background:#fff;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.2rem;font-style:italic}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--wine);color:var(--bg);border-top:none}
+.cta h2{font-family:var(--display);color:var(--bg);font-style:italic}
+.cta .btn{background:var(--brass);color:var(--bg)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f3ebdd;
+  --g-ink: #1a1713;
+  --g-muted: color-mix(in srgb, #1a1713 50%, #f3ebdd);
+  --g-line: color-mix(in srgb, #1a1713 12%, #f3ebdd);
+  --g-card: color-mix(in srgb, #f3ebdd 70%, #1a1713 4%);
+  --sans: 'Bodoni Moda', 'Archivo', system-ui, sans-serif;
+  --serif: 'Bodoni Moda', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Tonsors Barbearia - Unidade 2</div><nav><a href="#sobre">Sobre</a><a href="#menu">Menu</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Barbearia · Parque Iracema, Catanduva</span>
+    <h1 class="">Tonsors Barbearia - Unidade 2: corte, barba e ritual</h1>
+    <p class="intro">Em Parque Iracema, Catanduva, o barbeiro sabe o seu nome e o que fica bom no seu rosto.</p>
+    <a href="#contato" class="btn">Reservar horario no WhatsApp</a>
+    <p class="proof"><strong>5,0</strong> com 543 avaliacoes no Google</p>
+  </div>
+  <div><img class="hero-photo" src="assets/foto-1.png" alt="Tonsors Barbearia - Unidade 2" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>Sobre</h2><p class="intro">Em Parque Iracema, Catanduva, o barbeiro sabe o seu nome e o que fica bom no seu rosto.</p></section>
+
+<section id="menu"><h2>Menu</h2><ul class="services"><li><strong>Corte masculino</strong><span>Classico, degradê ou moderno, com finalizacao.</span></li><li><strong>Barba</strong><span>Toalha quente, navalha e pos-barba.</span></li><li><strong>Sobrancelha</strong><span>Design rapido na propria cadeira.</span></li><li><strong>Pigmentacao</strong><span>Discreta, para preencher falhas.</span></li><li><strong>Corte infantil</strong><span>Paciencia especial para os pequenos.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Reserva</strong><div>Por WhatsApp, sem fila.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Cadeira</strong><div>Cafe, conversa e calma.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Saida</strong><div>Cabelo e barba do jeito que voce pediu.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">AG</span><div><strong>Anne Gabrielly Cerqueira</strong><span class="when">2 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Faço meu cabelo com a Bia a anos e o atendimento sempre foi simplesmente impecável, todos são muitos simpáticos e tudo é muito aconchegante. Recomendo pra todo mundo</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">DJ</span><div><strong>Dr João Pedro Catanho Rinaldi</strong><span class="when">3 semanas atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Muito boa a experiência<br>Atendimento excelente<br>Barbeiros atenciosos que nos passam segurança e confiança<br>Super indico<br>Tonsors e a melhor</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">MC</span><div><strong>Maria Clara Silva Trivelato</strong><span class="when">2 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Melhor Barbearia da cidade! Excelente atendimento, lugar muito aconchegante e agradável.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">AL</span><div><strong>andre luiz Fernandes</strong><span class="when">Editado um ano atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Experiência top, bebidas, bom humor, ambiente climatizado, café... E é lógico os serviços, galera muito profissional, show de bola!!!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">V</span><div><strong>vinícius</strong><span class="when">um ano atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Sou cliente da unidade II de longa data, há um bom tempo, posso dize que todo o pacote da Tonsors é completo e de excelência, desde o primeiro até o último momento. Recomendo a todos.</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class="is-today is-closed"><th>Segunda <em>hoje</em></th><td>Fechado</td></tr><tr class=" is-closed"><th>Terca</th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>09:00–20:00</td></tr><tr class=" "><th>Quinta</th><td>09:00–20:00</td></tr><tr class=" "><th>Sexta</th><td>09:00–20:00</td></tr><tr class=" is-closed"><th>Sabado</th><td>Fechado</td></tr><tr class=" is-closed"><th>Domingo</th><td>Fechado</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Atende sem agendar?</summary><p>Quando ha cadeira livre, mas o agendamento garante o horario.</p></details><details class="faq-item"><summary>Aceita cartao?</summary><p>Sim, e Pix.</p></details><details class="faq-item"><summary>Cobra para crianca?</summary><p>Consulte a tabela na recepcao.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 5 fotos</div>
+      <h2>Fotos publicas do Tonsors Barbearia - Unidade 2 no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 5 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLfmmMbNQ2AQ69QgMDdDVllerOP3LxDBIzumL_niMLssOdjN1N_1NM2RHJRCzqMlFOZtnEtLxwDzPNpXzVTKKCIZTkUcSdvhoBVfMhOt4ZbP_w1b3ew6HGDGktDl3MYG9DYaFS_z=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.png" alt="Tonsors Barbearia - Unidade 2 — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLedkxkOT700DgXi7UCCK713x_DqKCoVrKMgnhpVH0o2Hl3x7HvHrM7HLHPEw2ZzEnCKPhC3TbZMXP1LeqdHyV5cdRW8r-kf_9-9jqemUc1oRsap7ODCHpSpl3WhmTvHFJNm_hz8iw=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Tonsors Barbearia - Unidade 2 — Foto de andre luiz Fernandes no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de andre luiz Fernandes no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjUVvDnOubbK8xW-gb3wRQEWVBbFj8eOvRqyRZJOPI3-t79Aj7WkWQ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Tonsors Barbearia - Unidade 2 — Foto de Maria Clara Silva Trivelato no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Maria Clara Silva Trivelato no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjVXCFoMwNHQ_eZn_yUtHN3FtazR99gFSW6ZBVMGU9scr1IYCGs=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Tonsors Barbearia - Unidade 2 — Foto de Dr João Pedro Catanho Rinaldi no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Dr João Pedro Catanho Rinaldi no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a/ACg8ocL3RPdS0V1_yo_CjSA7JBRYahYugreT0XmQcktck1sr8Ry_5g=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.png" alt="Tonsors Barbearia - Unidade 2 — Foto de Anne Gabrielly Cerqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Anne Gabrielly Cerqueira no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>Av. São Vicente de Paulo, 372, Parque Iracema, Catanduva - São Paulo, 15809-145</p>
+        <p><strong>Plus Code:</strong> V24M+93 Parque Iracema, Catanduva - SP</p>
+        <p><strong>Coordenadas:</strong> -21.1441086, -48.9673125</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.1441086,-48.9673125" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Tonsors+Barbearia+-+Unidade+2/@-21.1331,-48.97128,13z/data=!4m6!3m5!1s0x94bc1d2bcfe43a35:0x5b707929ad67f8d9!8m2!3d-21.1441086!4d-48.9673125!16s%2Fg%2F11c5z_c6_f?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:17991976988">(17) 99197-6988</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5517991976988" target="_blank" rel="noopener">(17) 99197-6988</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Barbearia</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda (hoje)</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–20:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–20:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–20:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">5,0</span><span class="stars">★★★★★</span></div>
+        <p>543 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:99%"></i></span><span style="text-align:right;color:var(--g-muted)">99%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:1%"></i></span><span style="text-align:right;color:var(--g-muted)">1%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:0%"></i></span><span style="text-align:right;color:var(--g-muted)">0%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:0%"></i></span><span style="text-align:right;color:var(--g-muted)">0%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:0%"></i></span><span style="text-align:right;color:var(--g-muted)">0%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Tonsors+Barbearia+-+Unidade+2/@-21.1331,-48.97128,13z/data=!4m6!3m5!1s0x94bc1d2bcfe43a35:0x5b707929ad67f8d9!8m2!3d-21.1441086!4d-48.9673125!16s%2Fg%2F11c5z_c6_f?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJNTrkzysdvJQR2fhnrSl5cFs<br><strong>CID:</strong> 6588899474752927961<br><strong>Data ID:</strong> 0x94bc1d2bcfe43a35:0x5b707929ad67f8d9<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Tonsors Barbearia - Unidade 2 (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 14/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Reservar horario</h2><a href="https://wa.me/5517991976988" class="btn">Reservar horario no WhatsApp</a></section>
+<footer><div>© 2026 Tonsors Barbearia - Unidade 2 — Parque Iracema, Catanduva</div><div><a href="https://www.google.com/maps/place/Tonsors+Barbearia+-+Unidade+2/@-21.1331,-48.97128,13z/data=!4m6!3m5!1s0x94bc1d2bcfe43a35:0x5b707929ad67f8d9!8m2!3d-21.1441086!4d-48.9673125!16s%2Fg%2F11c5z_c6_f?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Tonsors Barbearia - Unidade 2","telephone":"(17) 99197-6988","address":{"@type":"PostalAddress","streetAddress":"Av. São Vicente de Paulo, 372","addressLocality":"Catanduva","addressRegion":"São Paulo","postalCode":"15809-145","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":5,"reviewCount":543},"image":["assets/foto-1.png","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.png"],"geo":{"@type":"GeoCoordinates","latitude":-21.1441086,"longitude":-48.9673125},"sameAs":["https://www.google.com/maps/place/Tonsors+Barbearia+-+Unidade+2/@-21.1331,-48.97128,13z/data=!4m6!3m5!1s0x94bc1d2bcfe43a35:0x5b707929ad67f8d9!8m2!3d-21.1441086!4d-48.9673125!16s%2Fg%2F11c5z_c6_f?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/Tonsors+Barbearia+-+Unidade+2/@-21.1331,-48.97128,13z/data=!4m6!3m5!1s0x94bc1d2bcfe43a35:0x5b707929ad67f8d9!8m2!3d-21.1441086!4d-48.9673125!16s%2Fg%2F11c5z_c6_f?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJNTrkzysdvJQR2fhnrSl5cFs / 6588899474752927961 / 0x94bc1d2bcfe43a35:0x5b707929ad67f8d9","knowsAbout":["Barbearia"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"20:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"Anne Gabrielly Cerqueira"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Faço meu cabelo com a Bia a anos e o atendimento sempre foi simplesmente impecável, todos são muitos simpáticos e tudo é muito aconchegante. Recomendo pra todo mundo","datePublished":"2026-10-01T18:47:06.559699Z"},{"@type":"Review","author":{"@type":"Person","name":"Dr João Pedro Catanho Rinaldi"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Muito boa a experiência\nAtendimento excelente\nBarbeiros atenciosos que nos passam segurança e confiança\nSuper indico\nTonsors e a melhor","datePublished":"2026-11-21T17:02:29.379858Z"},{"@type":"Review","author":{"@type":"Person","name":"Maria Clara Silva Trivelato"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Melhor Barbearia da cidade! Excelente atendimento, lugar muito aconchegante e agradável.","datePublished":"2026-10-02T12:39:06.718127Z"},{"@type":"Review","author":{"@type":"Person","name":"andre luiz Fernandes"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Experiência top, bebidas, bom humor, ambiente climatizado, café... E é lógico os serviços, galera muito profissional, show de bola!!!","datePublished":"2024-12-28T18:10:23.100116Z"},{"@type":"Review","author":{"@type":"Person","name":"vinícius"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Sou cliente da unidade II de longa data, há um bom tempo, posso dize que todo o pacote da Tonsors é completo e de excelência, desde o primeiro até o último momento. Recomendo a todos.","datePublished":"2025-09-03T15:34:09.463264Z"}]}</script>
+</body>
+</html>
